@@ -12,6 +12,10 @@ app.use(cookieParser());
 
 app.use(uploadRoutes);
 
+app.get("/health", async (req, res) => {
+  res.send({ message: "Health Ok!" });
+});
+
 app.listen(Port, () => {
   console.log(`App is listening on port: ${Port}`);
 });
